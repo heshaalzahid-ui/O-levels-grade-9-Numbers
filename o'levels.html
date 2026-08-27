@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O-Level Maths — Numbers</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --bg: #0F1117;
+    --bg2: #161821;
+    --card: #1C1F2E;
+    --card-hover: #242840;
+    --border: #2A2E42;
+    --fg: #E8E9ED;
+    --muted: #8B8FA3;
+    --accent: #F5A623;
+    --accent2: #FF6B35;
+    --teal: #2DD4A8;
+    --teal-dim: rgba(45,212,168,0.12);
+    --red: #EF4444;
+    --red-dim: rgba(239,68,68,0.12);
+    --green: #22C55E;
+    --green-dim: rgba(34,197,94,0.12);
+    --radius: 14px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* Background atmosphere */
+  .bg-atmosphere {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-atmosphere .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    animation: orbFloat 20s ease-in-out infinite;
+  }
+  .bg-atmosphere .orb:nth-child(1) {
+    width: 500px; height: 500px;
+    background: var(--accent);
+    top: -10%; left: -5%;
+    animation-delay: 0s;
+  }
+  .bg-atmosphere .orb:nth-child(2) {
+    width: 400px; height: 400px;
+    background: var(--teal);
+    bottom: -10%; right: -5%;
+    animation-delay: -7s;
+  }
+  .bg-atmosphere .orb:nth-child(3) {
+    width: 300px; height: 300px;
+    background: var(--accent2);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation-delay: -14s;
+  }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(40px,-30px) scale(1.1); }
+    66% { transform: translate(-30px,40px) scale(0.9); }
+  }
+
+  /* Floating numbers background */
+  .float-nums {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .float-nums span {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--border);
+    font-size: 14px;
+    opacity: 0.25;
+    animation: numRise linear infinite;
+  }
+  @keyframes numRise {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.25; }
+    90% { opacity: 0.25; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Navigation */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,17,23,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  nav .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  nav .logo {
+    font-weight: 700;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  nav .logo .icon-box {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: #000;
+    font-weight: 700;
+  }
+  nav .nav-links {
+    display: flex;
+    gap: 8px;
+  }
+  nav .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  nav .nav-links a:hover, nav .nav-links a.active {
+    color: var(--fg);
+    background: var(--card);
+  }
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    position: relative;
+  }
+  .progress-bar .fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--teal));
+    width: 0%;
+    transition: width 0.6s ease;
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-dim);
+    color: var(--teal);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(45,212,168,0.2);
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -1.5px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero h1 .teal { color: var(--teal); }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat .num {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent);
+  }
+  .hero-stat .label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Section headers */
+  .section-header {
+    margin-bottom: 40px;
+  }
+  .section-header .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-header h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+  }
+  .section-header p {
+    color: var(--muted);
+    margin-top: 8px;
+    max-width: 600px;
+    font-size: 0.95rem;
+  }
+
+  section { padding: 80px 0; }
+
+  /* Topic cards grid */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .topic-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--teal));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .topic-card:hover {
+    background: var(--card-hover);
+    border-color: rgba(245,166,35,0.3);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+  .topic-card:hover::before { transform: scaleX(1); }
+  .topic-card .tc-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+  }
+  .topic-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .topic-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .topic-card .tc-num {
+    position: absolute;
+    top: 16px; right: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    opacity: 0.5;
+  }
+
+  /* Interactive Panel */
+  .panel-section { padding: 60px 0; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .panel-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    background: var(--bg2);
+  }
+  .panel-tab {
+    padding: 16px 24px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: inherit;
+  }
+  .panel-tab:hover { color: var(--fg); }
+  .panel-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .panel-body {
+    padding: 36px;
+    min-height: 400px;
+  }
+  .panel-page { display: none; }
+  .panel-page.active { display: block; animation: fadeUp 0.35s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Info box */
+  .info-box {
+    background: rgba(245,166,35,0.06);
+    border: 1px solid rgba(245,166,35,0.15);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .info-box .ib-title {
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-box p, .info-box ul {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .info-box ul { padding-left: 20px; }
+  .info-box li { margin-bottom: 4px; }
+  .info-box code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(245,166,35,0.1);
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    color: var(--accent);
+  }
+
+  /* Interactive input area */
+  .interact-area {
+    margin-top: 28px;
+  }
+  .interact-area label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--fg);
+  }
+  .input-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .input-row input, .input-row select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--fg);
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    min-width: 0;
+  }
+  .input-row input:focus, .input-row select:focus {
+    border-color: var(--accent);
+  }
+  .input-row input { flex: 1; min-width: 140px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #000;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245,166,35,0.3);
+  }
+  .btn-secondary {
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .btn-small {
+    padding: 8px 16px;
+    font-size: 0.82rem;
+    border-radius: 8px;
+  }
+
+  /* Result box */
+  .result-box {
+    margin-top: 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: none;
+  }
+  .result-box.show { display: block; animation: fadeUp 0.3s ease; }
+  .result-box .rb-title {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .result-box .rb-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--teal);
+    word-break: break-all;
+  }
+  .result-box .rb-detail {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .result-box .rb-detail .tag-correct {
+    display: inline-block;
+    background: var(--green-dim);
+    color: var(--green);
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin: 2px 4px 2px 0;
+  }
+  .result-box .rb-detail .tag-wrong {
+    display: inline-block;
+    background: var(--red-dim);
+    color: var(--red);
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin: 2px 4px 2px 0;
+    text-decoration: line-through;
+  }
+
+  /* Number classification visual */
+  .class-visual {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .class-tag {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    animation: popIn 0.3s ease backwards;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .class-tag.yes {
+    background: var(--green-dim);
+    color: var(--green);
+    border: 1px solid rgba(34,197,94,0.2);
+  }
+  .class-tag.no {
+    background: var(--red-dim);
+    color: var(--red);
+    border: 1px solid rgba(239,68,68,0.15);
+    opacity: 0.6;
+  }
+
+  /* BODMAS Steps */
+  .bodmas-steps {
+    margin-top: 20px;
+  }
+  .bodmas-step {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    animation: fadeUp 0.3s ease backwards;
+  }
+  .bodmas-step .step-num {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .bodmas-step .step-rule {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    min-width: 70px;
+    flex-shrink: 0;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .bodmas-step .step-expr {
+    flex: 1;
+    font-size: 1rem;
+    color: var(--fg);
+  }
+
+  /* Quiz section */
+  .quiz-container {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .quiz-progress {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .quiz-progress .qp-text {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .quiz-progress .qp-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .quiz-progress .qp-bar .qp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--teal));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+  .quiz-score-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--teal);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    margin-bottom: 20px;
+  }
+  .quiz-q-num {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .quiz-question {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .quiz-question .math {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--bg);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 1.05rem;
+    color: var(--teal);
+  }
+  .quiz-hint {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .quiz-opt {
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--fg);
+    text-align: center;
+  }
+  .quiz-opt:hover {
+    border-color: var(--accent);
+    background: rgba(245,166,35,0.05);
+  }
+  .quiz-opt.correct {
+    border-color: var(--green);
+    background: var(--green-dim);
+    color: var(--green);
+  }
+  .quiz-opt.wrong {
+    border-color: var(--red);
+    background: var(--red-dim);
+    color: var(--red);
+  }
+  .quiz-opt.disabled { pointer-events: none; opacity: 0.6; }
+  .quiz-opt.disabled.correct { opacity: 1; }
+  .quiz-explanation {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: rgba(45,212,168,0.06);
+    border: 1px solid rgba(45,212,168,0.15);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+    display: none;
+  }
+  .quiz-explanation.show { display: block; animation: fadeUp 0.3s ease; }
+  .quiz-explanation strong { color: var(--teal); }
+
+  /* Quiz result */
+  .quiz-result {
+    text-align: center;
+    padding: 60px 20px;
+    display: none;
+  }
+  .quiz-result.show { display: block; animation: fadeUp 0.5s ease; }
+  .quiz-result .qr-score {
+    font-size: 4rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    background: linear-gradient(135deg, var(--accent), var(--teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .quiz-result .qr-label {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-top: 4px;
+    margin-bottom: 8px;
+  }
+  .quiz-result .qr-msg {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 32px;
+  }
+  .quiz-result .qr-breakdown {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 36px;
+  }
+  .quiz-result .qr-bd-item {
+    text-align: center;
+  }
+  .quiz-result .qr-bd-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .quiz-result .qr-bd-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* Formula reference */
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .formula-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .formula-card:hover { border-color: rgba(245,166,35,0.3); }
+  .formula-card .fc-title {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .formula-card .fc-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem;
+    color: var(--fg);
+    margin-bottom: 8px;
+    padding: 10px 14px;
+    background: var(--card);
+    border-radius: 8px;
+    text-align: center;
+  }
+  .formula-card .fc-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* Toast */
+  .toast-container {
+    position: fixed;
+    top: 80px;
+    right: 24px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .toast {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 0.88rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideIn 0.3s ease;
+    min-width: 240px;
+  }
+  .toast.success { border-left: 3px solid var(--green); }
+  .toast.error { border-left: 3px solid var(--red); }
+  .toast.info { border-left: 3px solid var(--accent); }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .panel-body { padding: 24px 18px; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; }
+    nav .nav-links { display: none; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .topics-grid { grid-template-columns: 1fr; }
+    .quiz-card { padding: 24px 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background atmosphere -->
+<div class="bg-atmosphere">
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+</div>
+<div class="float-nums" id="floatNums"></div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="icon-box">9</div>
+      <span>O-Level Maths</span>
+    </div>
+    <div class="nav-links">
+      <a href="#topics" class="active">Topics</a>
+      <a href="#practice">Practice</a>
+      <a href="#formulas">Formulas</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <i class="fas fa-graduation-cap"></i>
+      Cambridge O-Level — Grade 9
+    </div>
+    <h1>Mastering <span class="accent">Numbers</span></h1>
+    <p>From classification and BODMAS to indices, standard form, and approximation — build a rock-solid foundation for every exam question.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">7</div>
+        <div class="label">Sub-topics</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">15</div>
+        <div class="label">Quiz Questions</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">5</div>
+        <div class="label">Interactive Tools</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">8</div>
+        <div class="label">Key Formulas</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Topics Overview -->
+<section id="topics">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag"><i class="fas fa-th-large"></i> Curriculum Map</div>
+      <h2>What You'll Cover</h2>
+      <p>Every sub-topic in the Numbers module, aligned with the Cambridge O-Level syllabus.</p>
+    </div>
+    <div class="topics-grid" id="topicsGrid"></div>
+  </div>
+</section>
+
+<!-- Interactive Practice Panel -->
+<section id="practice" class="panel-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag"><i class="fas fa-flask"></i> Interactive Practice</div>
+      <h2>Try It Yourself</h2>
+      <p>Use these tools to explore each concept hands-on. Type a number or expression and see the result instantly.</p>
+    </div>
+    <div class="panel">
+      <div class="panel-tabs" id="panelTabs"></div>
+      <div class="panel-body" id="panelBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Formula Reference -->
+<section id="formulas">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag"><i class="fas fa-book"></i> Formula Sheet</div>
+      <h2>Essential Rules and Laws</h2>
+      <p>Keep these at your fingertips — they appear in almost every Numbers exam question.</p>
+    </div>
+    <div class="formula-grid" id="formulaGrid"></div>
+  </div>
+</section>
+
+<!-- Quiz -->
+<section id="quiz">
+  <div class="container">
+    <div class="section-header">
+      <div class="tag"><i class="fas fa-bolt"></i> Test Yourself</div>
+      <h2>End-of-Topic Quiz</h2>
+      <p>15 exam-style questions covering the full Numbers syllabus. See how exam-ready you are.</p>
+    </div>
+    <div class="quiz-container" id="quizContainer"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Built for O-Level students — Numbers Module &middot; All tools run locally in your browser
+  </div>
+</footer>
+
+<script>
+// ─── Data ────────────────────────────────────────────────────────
+
+const topicsData = [
+  { icon: 'fa-sitemap', color: '#F5A623', bg: 'rgba(245,166,35,0.1)', title: 'Number Classification', desc: 'Natural, integer, rational, irrational, real, prime, and composite numbers.' },
+  { icon: 'fa-sort-amount-down', color: '#2DD4A8', bg: 'rgba(45,212,168,0.1)', title: 'BODMAS / Order of Ops', desc: 'Brackets, Orders, Division, Multiplication, Addition, Subtraction — the correct sequence.' },
+  { icon: 'fa-superscript', color: '#FF6B35', bg: 'rgba(255,107,53,0.1)', title: 'Indices & Roots', desc: 'Laws of indices: multiplying, dividing, powers of powers, negative and fractional indices.' },
+  { icon: 'fa-compress-arrows-alt', color: '#A78BFA', bg: 'rgba(167,139,250,0.1)', title: 'Standard Form', desc: 'Writing very large or very small numbers as A × 10ⁿ where 1 ≤ A < 10.' },
+  { icon: 'fa-cut', color: '#F472B6', bg: 'rgba(244,114,182,0.1)', title: 'Approximation', desc: 'Rounding to decimal places, significant figures, and estimation.' },
+  { icon: 'fa-exchange-alt', color: '#60A5FA', bg: 'rgba(96,165,250,0.1)', title: 'Fractions, Decimals, Percentages', desc: 'Converting between forms and calculating percentage change, increase, and decrease.' },
+  { icon: 'fa-balance-scale', color: '#FBBF24', bg: 'rgba(251,191,36,0.1)', title: 'Ratio & Proportion', desc: 'Simplifying ratios, dividing in a given ratio, and direct/inverse proportion.' },
+];
+
+const formulasData = [
+  { title: 'Index — Multiplication', formula: 'aᵐ × aⁿ = aᵐ⁺ⁿ', note: 'Same base: add the powers. E.g. 2³ × 2⁴ = 2⁷ = 128' },
+  { title: 'Index — Division', formula: 'aᵐ ÷ aⁿ = aᵐ⁻ⁿ', note: 'Same base: subtract the powers. E.g. 5⁶ ÷ 5² = 5⁴ = 625' },
+  { title: 'Index — Power of a Power', formula: '(aᵐ)ⁿ = aᵐⁿ', note: 'Multiply the powers. E.g. (3²)³ = 3⁶ = 729' },
+  { title: 'Negative Index', formula: 'a⁻ⁿ = 1 / aⁿ', note: 'A negative power means reciprocal. E.g. 4⁻² = 1/16' },
+  { title: 'Fractional Index', formula: 'a^(1/n) = ⁿ√a', note: 'A fractional power means a root. E.g. 27^(1/3) = 3' },
+  { title: 'Zero Index', formula: 'a⁰ = 1  (a ≠ 0)', note: 'Anything to the power of zero equals 1.' },
+  { title: 'Standard Form', formula: 'N = A × 10ⁿ,  1 ≤ A < 10', note: 'n is positive for large numbers, negative for small numbers.' },
+  { title: 'Percentage Change', formula: '% change = (change / original) × 100', note: 'Always divide by the ORIGINAL value, not the new value.' },
+];
+
+// ─── Floating Numbers Background ─────────────────────────────────
+
+(function initFloatingNums() {
+  const container = document.getElementById('floatNums');
+  const nums = ['√2', 'π', '3.14', '7²', '½', '0.333', '10⁵', '10⁻³', '3!','√3','e','0.101','√5','2⁸','100%','5/8','³√27','√7','0.7̄','4³'];
+  for (let i = 0; i < 30; i++) {
+    const span = document.createElement('span');
+    span.textContent = nums[Math.floor(Math.random() * nums.length)];
+    span.style.left = Math.random() * 100 + '%';
+    span.style.animationDuration = (15 + Math.random() * 25) + 's';
+    span.style.animationDelay = -(Math.random() * 30) + 's';
+    span.style.fontSize = (12 + Math.random() * 10) + 'px';
+    container.appendChild(span);
+  }
+})();
+
+// ─── Toast System ────────────────────────────────────────────────
+
+function showToast(msg, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  const icons = { success: 'fa-check-circle', error: 'fa-times-circle', info: 'fa-info-circle' };
+  const colors = { success: 'var(--green)', error: 'var(--red)', info: 'var(--accent)' };
+  toast.innerHTML = `<i class="fas ${icons[type]}" style="color:${colors[type]}"></i> ${msg}`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateX(40px)'; toast.style.transition = 'all 0.3s'; }, 2800);
+  setTimeout(() => toast.remove(), 3200);
+}
+
+// ─── Progress Bar ────────────────────────────────────────────────
+
+function updateProgress() {
+  const scrolled = window.scrollY;
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = total > 0 ? (scrolled / total) * 100 : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+window.addEventListener('scroll', updateProgress);
+
+// ─── Active Nav Link ─────────────────────────────────────────────
+
+const navLinks = document.querySelectorAll('nav .nav-links a');
+const sections = ['topics','practice','formulas','quiz'].map(id => document.getElementById(id));
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`nav .nav-links a[href="#${e.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => { if (s) navObserver.observe(s); });
+
+// ─── Render Topics Grid ──────────────────────────────────────────
+
+(function renderTopics() {
+  const grid = document.getElementById('topicsGrid');
+  topicsData.forEach((t, i) => {
+    const card = document.createElement('div');
+    card.className = 'topic-card';
+    card.innerHTML = `
+      <span class="tc-num">0${i + 1}</span>
+      <div class="tc-icon" style="background:${t.bg};color:${t.color}"><i class="fas ${t.icon}"></i></div>
+      <h3>${t.title}</h3>
+      <p>${t.desc}</p>
+    `;
+    card.addEventListener('click', () => {
+      const panelIndex = Math.min(i, 4); // map to available panels
+      document.getElementById('practice').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => switchPanel(panelIndex), 400);
+    });
+    grid.appendChild(card);
+  });
+})();
+
+// ─── Render Formulas ─────────────────────────────────────────────
+
+(function renderFormulas() {
+  const grid = document.getElementById('formulaGrid');
+  formulasData.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'formula-card';
+    card.innerHTML = `
+      <div class="fc-title">${f.title}</div>
+      <div class="fc-formula">${f.formula}</div>
+      <div class="fc-note">${f.note}</div>
+    `;
+    grid.appendChild(card);
+  });
+})();
+
+// ─── Interactive Panel System ────────────────────────────────────
+
+const panelConfig = [
+  { label: 'Number Classifier', id: 'classify' },
+  { label: 'BODMAS Solver', id: 'bodmas' },
+  { label: 'Indices Calculator', id: 'indices' },
+  { label: 'Standard Form', id: 'stdform' },
+  { label: 'Rounding / Sig Figs', id: 'rounding' },
+];
+
+let currentPanel = 0;
+
+(function renderPanelTabs() {
+  const tabsEl = document.getElementById('panelTabs');
+  panelConfig.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'panel-tab' + (i === 0 ? ' active' : '');
+    btn.textContent = p.label;
+    btn.addEventListener('click', () => switchPanel(i));
+    tabsEl.appendChild(btn);
+  });
+  renderPanel(0);
+})();
+
+function switchPanel(index) {
+  currentPanel = index;
+  document.querySelectorAll('.panel-tab').forEach((t, i) => t.classList.toggle('active', i === index));
+  renderPanel(index);
+}
+
+function renderPanel(index) {
+  const body = document.getElementById('panelBody');
+  const renderers = [renderClassify, renderBodmas, renderIndices, renderStdForm, renderRounding];
+  body.innerHTML = '';
+  const page = document.createElement('div');
+  page.className = 'panel-page active';
+  page.innerHTML = renderers[index]();
+  body.appendChild(page);
+  // Attach events
+  const attachers = [attachClassify, attachBodmas, attachIndices, attachStdForm, attachRounding];
+  attachers[index](page);
+}
+
+// ─── Panel: Number Classifier ────────────────────────────────────
+
+function renderClassify() {
+  return `
+    <div class="info-box">
+      <div class="ib-title"><i class="fas fa-lightbulb"></i> Number Classification</div>
+      <p>Enter any number below to find out which sets it belongs to. Supports integers, decimals, fractions (e.g. 3/4), and surds (e.g. sqrt(2)).</p>
+    </div>
+    <div class="interact-area">
+      <label>Enter a number</label>
+      <div class="input-row">
+        <input type="text" id="classInput" placeholder="e.g. -7, 0, 3/4, sqrt(2), 0.333..." />
+        <button class="btn btn-primary" id="classBtn"><i class="fas fa-search"></i> Classify</button>
+      </div>
+      <div class="result-box" id="classResult"></div>
+    </div>
+  `;
+}
+
+function classifyNumber(raw) {
+  let s = raw.trim().toLowerCase();
+  // Parse sqrt
+  let isSurd = false;
+  let value = null;
+  let rational = null;
+  let exactStr = s;
+
+  if (s.startsWith('sqrt(') && s.endsWith(')')) {
+    const inner = s.slice(5, -1).trim();
+    const n = parseFloat(inner);
+    if (!isNaN(n) && n >= 0) {
+      isSurd = true;
+      value = Math.sqrt(n);
+      const sq = Math.sqrt(n);
+      // Check if perfect square
+      if (Number.isInteger(sq)) {
+        isSurd = false;
+        rational = true;
+        value = sq;
+        exactStr = String(sq);
+      } else {
+        rational = false;
+      }
+    }
+  } else if (s.includes('/')) {
+    const parts = s.split('/');
+    if (parts.length === 2) {
+      const num = parseFloat(parts[0]);
+      const den = parseFloat(parts[1]);
+      if (!isNaN(num) && !isNaN(den) && den !== 0) {
+        value = num / den;
+        rational = den !== 0;
+        exactStr = s;
+      }
+    }
+  } else if (s.includes('...')) {
+    // Repeating decimal — assume rational for known patterns
+    value = parseFloat(s.replace('...', ''));
+    rational = true;
+  } else {
+    value = parseFloat(s);
+  }
+
+  if (value === null || isNaN(value)) return null;
+
+  if (rational === null) {
+    // Check if decimal representation terminates or repeats
+    const str = String(value);
+    const decPart = str.includes('.') ? str.split('.')[1] : '';
+    if (decPart.length <= 15) {
+      rational = true; // likely terminating
+    } else {
+      rational = false;
+    }
+  }
+
+  const isInt = Number.isInteger(value);
+  const isNat = isInt && value > 0;
+  const isWhole = isInt && value >= 0;
+  const isPos = value > 0;
+  const isNeg = value < 0;
+  const isZero = value === 0;
+  const isPrime = isNat && value > 1 && !hasDivisor(value);
+  const isComposite = isNat && value > 1 && hasDivisor(value);
+  const isSquare = isNat && Number.isInteger(Math.sqrt(value));
+  const isCube = isNat && Number.isInteger(Math.cbrt(value));
+  const isReal = true; // everything we handle is real
+
+  return {
+    value, isSurd, exactStr, isInt, isNat, isWhole, isPos, isNeg, isZero,
+    isPrime, isComposite, isSquare, isCube, rational, isReal
+  };
+}
+
+function hasDivisor(n) {
+  for (let i = 2; i <= Math.sqrt(n); i++) {
+    if (n % i === 0) return true;
+  }
+  return false;
+}
+
+function attachClassify(page) {
+  const input = page.querySelector('#classInput');
+  const btn = page.querySelector('#classBtn');
+  const result = page.querySelector('#classResult');
+
+  function run() {
+    const raw = input.value;
+    if (!raw.trim()) { showToast('Please enter a number.', 'error'); return; }
+    const c = classifyNumber(raw);
+    if (!c) { showToast('Could not parse that number. Try formats like: 7, -3.5, 3/4, sqrt(5)', 'error'); return; }
+
+    const checks = [
+      ['Natural', c.isNat], ['Whole', c.isWhole], ['Integer', c.isInt],
+      ['Rational', c.rational], ['Irrational', !c.rational], ['Real', c.isReal],
+      ['Prime', c.isPrime], ['Composite', c.isComposite],
+      ['Square', c.isSquare], ['Cube', c.isCube],
+      ['Positive', c.isPos], ['Negative', c.isNeg], ['Zero', c.isZero],
+    ];
+
+    let tagsHTML = checks.map(([label, yes], i) =>
+      `<span class="class-tag ${yes ? 'yes' : 'no'}" style="animation-delay:${i*0.04}s">${yes ? '✓' : '✗'} ${label}</span>`
+    ).join('');
+
+    result.innerHTML = `
+      <div class="rb-title">Classification for <strong style="color:var(--fg)">${c.exactStr}</strong> ${c.isSurd ? '(surdf)' : ''}</div>
+      <div class="rb-value">${c.value}</div>
+      <div class="class-visual">${tagsHTML}</div>
+      ${c.isSurd ? '<div class="rb-detail" style="margin-top:12px;color:var(--accent)">This is an irrational surd — it cannot be expressed as a simple fraction.</div>' : ''}
+    `;
+    result.classList.add('show');
+    showToast('Number classified!', 'success');
+  }
+
+  btn.addEventListener('click', run);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+}
+
+// ─── Panel: BODMAS Solver ────────────────────────────────────────
+
+function renderBodmas() {
+  return `
+    <div class="info-box">
+      <div class="ib-title"><i class="fas fa-lightbulb"></i> BODMAS Order of Operations</div>
+      <ul>
+        <li><code>B</code> — Brackets first</li>
+        <li><code>O</code> — Orders (powers, roots)</li>
+        <li><code>D/M</code> — Division and Multiplication (left to right)</li>
+        <li><code>A/S</code> — Addition and Subtraction (left to right)</li>
+      </ul>
+    </div>
+    <div class="interact-area">
+      <label>Enter an expression</label>
+      <div class="input-row">
+        <input type="text" id="bodmasInput" placeholder="e.g. 3 + 4 × (2 - 1)²" />
+        <button class="btn btn-primary" id="bodmasBtn"><i class="fas fa-calculator"></i> Solve Step-by-Step</button>
+      </div>
+      <div class="result-box" id="bodmasResult"></div>
+    </div>
+  `;
+}
+
+function attachBodmas(page) {
+  const input = page.querySelector('#bodmasInput');
+  const btn = page.querySelector('#bodmasBtn');
+  const result = page.querySelector('#bodmasResult');
+
+  function run() {
+    const raw = input.value.trim();
+    if (!raw) { showToast('Enter an expression first.', 'error'); return; }
+
+    // Validate: only allow safe characters
+    if (/[^0-9+\-*/().^²³√\s]/.test(raw.replace(/sqrt/gi,''))) {
+      showToast('Invalid characters. Use digits, +−×÷, brackets, ^, √', 'error'); return;
+    }
+
+    try {
+      const steps = solveBodmas(raw);
+      let stepsHTML = steps.map((s, i) => `
+        <div class="bodmas-step" style="animation-delay:${i*0.1}s">
+          <div class="step-num">${i + 1}</div>
+          <div class="step-rule">${s.rule}</div>
+          <div class="step-expr">${s.expr}</div>
+        </div>
+      `).join('');
+
+      const finalAnswer = steps.length > 0 ? steps[steps.length - 1].expr : raw;
+      result.innerHTML = `
+        <div class="rb-title">Step-by-step solution</div>
+        <div class="bodmas-steps">${stepsHTML}</div>
+        <div style="margin-top:20px;padding:16px 20px;background:rgba(45,212,168,0.08);border:1px solid rgba(45,212,168,0.2);border-radius:10px;">
+          <span style="font-size:0.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:600">Final Answer</span>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:700;color:var(--teal);margin-top:4px">${finalAnswer}</div>
+        </div>
+      `;
+      result.classList.add('show');
+      showToast('Expression solved!', 'success');
+    } catch (e) {
+      showToast('Could not solve that expression. Check your syntax.', 'error');
+    }
+  }
+
+  btn.addEventListener('click', run);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+}
+
+function solveBodmas(expr) {
+  // Simple step-by-step BODMAS solver for common expressions
+  // Pre-process
+  let e = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/\^/g, '**').replace(/²/g, '**2').replace(/³/g, '**3');
+  const steps = [];
+  steps.push({ rule: 'Input', expr: expr });
+
+  // We use a simplified approach: evaluate with JS but show intermediate steps
+  // For a real BODMAS demo, we'll simulate the steps
+
+  let current = e;
+
+  // Step 1: Brackets
+  const bracketMatch = current.match(/\([^()]+\)/);
+  if (bracketMatch) {
+    const inner = bracketMatch[0].slice(1, -1);
+    const innerVal = safeEval(inner);
+    if (innerVal !== null) {
+      const before = current;
+      current = current.replace(bracketMatch[0], '(' + formatNum(innerVal) + ')');
+      steps.push({ rule: 'Brackets', expr: formatExpr(current) });
+    }
+  }
+
+  // Step 2: Orders (powers)
+  const powMatch = current.match(/[\d.]+(\*\*[\d.]+)+/);
+  if (powMatch) {
+    const val = safeEval(powMatch[0]);
+    if (val !== null) {
+      current = current.replace(powMatch[0], formatNum(val));
+      steps.push({ rule: 'Orders', expr: formatExpr(current) });
+    }
+  }
+
+  // Step 3: Multiplication and Division (left to right)
+  let found = true;
+  while (found) {
+    found = false;
+    const mdMatch = current.match(/[\d.]+[\*\/][\d.]+/);
+    if (mdMatch) {
+      const val = safeEval(mdMatch[0]);
+      if (val !== null) {
+        current = current.replace(mdMatch[0], formatNum(val));
+        steps.push({ rule: mdMatch[0].includes('*') ? 'Multiply' : 'Divide', expr: formatExpr(current) });
+        found = true;
+      }
+    }
+  }
+
+  // Step 4: Addition and Subtraction (left to right)
+  found = true;
+  while (found) {
+    found = false;
+    const asMatch = current.match(/[\d.]+[+\-][\d.]+/);
+    if (asMatch) {
+      const val = safeEval(asMatch[0]);
+      if (val !== null) {
+        current = current.replace(asMatch[0], formatNum(val));
+        steps.push({ rule: asMatch[0].includes('+') ? 'Add' : 'Subtract', expr: formatExpr(current) });
+        found = true;
+      }
+    }
+  }
+
+  // Final cleanup
+  current = current.replace(/\(/g,'').replace(/\)/g,'');
+
+  if (steps.length <= 1) {
+    // Just evaluate directly
+    const val = safeEval(e);
+    if (val !== null) {
+      steps.push({ rule: 'Evaluate', expr: formatNum(val) });
+    }
+  }
+
+  return steps;
+}
+
+function safeEval(expr) {
+  try {
+    // Only allow numbers, operators, parentheses, dots
+    if (/[^0-9+\-*/.() ]/.test(expr)) return null;
+    const result = Function('"use strict"; return (' + expr + ')')();
+    return (typeof result === 'number' && isFinite(result)) ? result : null;
+  } catch { return null; }
+}
+
+function formatNum(n) {
+  if (Number.isInteger(n)) return String(n);
+  return parseFloat(n.toPrecision(10)).toString();
+}
+
+function formatExpr(s) {
+  return s.replace(/\*\*/g, '^').replace(/\*/g, ' × ').replace(/\//g, ' ÷ ');
+}
+
+// ─── Panel: Indices Calculator ───────────────────────────────────
+
+function renderIndices() {
+  return `
+    <div class="info-box">
+      <div class="ib-title"><i class="fas fa-lightbulb"></i> Laws of Indices</div>
+      <ul>
+        <li><code>aᵐ × aⁿ = aᵐ⁺ⁿ</code> — add powers when multiplying</li>
+        <li><code>aᵐ ÷ aⁿ = aᵐ⁻ⁿ</code> — subtract powers when dividing</li>
+        <li><code>(aᵐ)ⁿ = aᵐⁿ</code> — multiply powers for power of a power</li>
+        <li><code>a⁻ⁿ = 1/aⁿ</code> — negative power = reciprocal</li>
+        <li><code>a^(1/n) = ⁿ√a</code> — fractional power = root</li>
+      </ul>
+    </div>
+    <div class="interact-area">
+      <label>Calculate a power</label>
+      <div class="input-row">
+        <input type="number" id="idxBase" placeholder="Base (e.g. 2)" step="any" />
+        <input type="text" id="idxPower" placeholder="Power (e.g. -3, 1/2, 2.5)" />
+        <button class="btn btn-primary" id="idxBtn"><i class="fas fa-superscript"></i> Calculate</button>
+      </div>
+      <div class="result-box" id="idxResult"></div>
+    </div>
+  `;
+}
+
+function attachIndices(page) {
+  const baseInput = page.querySelector('#idxBase');
+  const powInput = page.querySelector('#idxPower');
+  const btn = page.querySelector('#idxBtn');
+  const result = page.querySelector('#idxResult');
+
+  function run() {
+    const base = parseFloat(baseInput.value);
+    const powRaw = powInput.value.trim();
+    if (isNaN(base)) { showToast('Enter a valid base.', 'error'); return; }
+    if (!powRaw) { showToast('Enter a power.', 'error'); return; }
+
+    let power;
+    // Parse fraction
+    if (powRaw.includes('/')) {
+      const parts = powRaw.split('/');
+      if (parts.length === 2) {
+        const num = parseFloat(parts[0]);
+        const den = parseFloat(parts[1]);
+        if (isNaN(num) || isNaN(den) || den === 0) { showToast('Invalid fraction for power.', 'error'); return; }
+        power = num / den;
+      } else {
+        power = parseFloat(powRaw);
+      }
+    } else {
+      power = parseFloat(powRaw);
+    }
+
+    if (isNaN(power)) { showToast('Invalid power value.', 'error'); return; }
+    if (base < 0 && !Number.isInteger(power)) {
+      showToast('Negative base with fractional power gives complex number — not supported here.', 'error'); return;
+    }
+
+    const value = Math.pow(base, power);
+
+    let interpretation = '';
+    if (power < 0) {
+      interpretation = `${base}^(${power}) = 1 / ${base}^${Math.abs(power)} = 1 / ${formatNum(Math.pow(base, Math.abs(power)))}`;
+    } else if (powRaw.includes('/')) {
+      const parts = powRaw.split('/');
+      interpretation = `${base}^(${powRaw}) = ${parts[1] === '2' ? '√' : parts[1]+'√'}${base}${parts[0] !== '1' ? ' ^ '+parts[0] : ''}`;
+      if (parts[0] === '1') interpretation += ` = ${formatNum(value)}`;
+    } else if (Number.isInteger(power) && power >= 2) {
+      let expanded = '';
+      for (let i = 0; i < power; i++) expanded += (i > 0 ? ' × ' : '') + base;
+      interpretation = `${base} × ${base} ... (${power} times) = ${expanded}`;
+    }
+
+    result.innerHTML = `
+      <div class="rb-title">Result</div>
+      <div class="rb-value">${formatNum(value)}</div>
+      <div class="rb-detail" style="margin-top:10px">
+        <strong style="color:var(--fg)">Expression:</strong> ${base}<sup>${powRaw}</sup><br>
+        <strong style="color:var(--fg)">Decimal value:</strong> ${value}<br>
+        ${interpretation ? '<strong style="color:var(--fg)">Interpretation:</strong> ' + interpretation : ''}
+      </div>
+    `;
+    result.classList.add('show');
+    showToast('Power calculated!', 'success');
+  }
+
+  btn.addEventListener('click', run);
+  [baseInput, powInput].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') run(); }));
+}
+
+// ─── Panel: Standard Form ────────────────────────────────────────
+
+function renderStdForm() {
+  return `
+    <div class="info-box">
+      <div class="ib-title"><i class="fas fa-lightbulb"></i> Standard Form (Scientific Notation)</div>
+      <p>A number in standard form is written as <code>A × 10ⁿ</code> where <code>1 ≤ A < 10</code> and <code>n</code> is an integer.</p>
+    </div>
+    <div class="interact-area">
+      <label>Convert to Standard Form</label>
+      <div class="input-row">
+        <input type="text" id="sfInput" placeholder="e.g. 45600, 0.000789" />
+        <button class="btn btn-primary" id="sfBtn"><i class="fas fa-compress-arrows-alt"></i> Convert</button>
+      </div>
+      <label style="margin-top:20px">Convert from Standard Form</label>
+      <div class="input-row">
+        <input type="text" id="sfInput2" placeholder="e.g. 3.45 × 10^6, 7.89 × 10^-4" />
+        <button class="btn btn-secondary" id="sfBtn2"><i class="fas fa-expand-arrows-alt"></i> Expand</button>
+      </div>
+      <div class="result-box" id="sfResult"></div>
+    </div>
+  `;
+}
+
+function attachStdForm(page) {
+  const toSF = page.querySelector('#sfInput');
+  const toSFBtn = page.querySelector('#sfBtn');
+  const fromSF = page.querySelector('#sfInput2');
+  const fromSFBtn = page.querySelector('#sfBtn2');
+  const result = page.querySelector('#sfResult');
+
+  function toStandardForm(num) {
+    if (num === 0) return { a: '0', n: 0, display: '0 × 10⁰' };
+    const absNum = Math.abs(num);
+    const sign = num < 0 ? '-' : '';
+    let n = Math.floor(Math.log10(absNum));
+    let a = absNum / Math.pow(10, n);
+    // Adjust if a >= 10 or a < 1 due to floating point
+    while (a >= 10) { a /= 10; n++; }
+    while (a < 1 && a > 0) { a *= 10; n--; }
+    const supDigits = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+    const supMinus = '⁻';
+    let supN = '';
+    const nStr = String(n);
+    for (const ch of nStr) {
+      if (ch === '-') supN += supMinus;
+      else supN += supDigits[parseInt(ch)];
+    }
+    return { a: sign + parseFloat(a.toPrecision(10)), n, display: `${sign}${parseFloat(a.toPrecision(10))} × 10${supN}` };
+  }
+
+  toSFBtn.addEventListener('click', () => {
+    const val = parseFloat(toSF.value.trim());
+    if (isNaN(val)) { showToast('Enter a valid number.', 'error'); return; }
+    const sf = toStandardForm(val);
+    result.innerHTML = `
+      <div class="rb-title">Standard Form</div>
+      <div class="rb-value">${sf.display}</div>
+      <div class="rb-detail">
+        <strong style="color:var(--fg)">A =</strong> ${sf.a} (between 1 and 10)<br>
+        <strong style="color:var(--fg)">n =</strong> ${sf.n} (the power of 10)
+      </div>
+    `;
+    result.classList.add('show');
+    showToast('Converted to standard form!', 'success');
+  });
+
+  fromSFBtn.addEventListener('click', () => {
+    let raw = fromSF.value.trim().toLowerCase();
+    // Parse "A × 10^n" or "A x 10^n" or "A*10^n" or "Ae+n"
+    let value = null;
+    const match = raw.match(/([\d.]+)\s*[×x*]\s*10\s*[\^]?\s*([+-]?\d+)/);
+    if (match) {
+      value = parseFloat(match[1]) * Math.pow(10, parseInt(match[2]));
+    } else {
+      // Try scientific notation like 3.45e6
+      value = parseFloat(raw);
+    }
+    if (value === null || isNaN(value)) { showToast('Use format: A × 10^n (e.g. 3.45 × 10^6)', 'error'); return; }
+    result.innerHTML = `
+      <div class="rb-title">Expanded Value</div>
+      <div class="rb-value">${value.toLocaleString('en-US', { maximumFractionDigits: 10 })}</div>
+      <div class="rb-detail">
+        <strong style="color:var(--fg)">Exact:</strong> ${value}
+      </div>
+    `;
+    result.classList.add('show');
+    showToast('Expanded from standard form!', 'success');
+  });
+
+  [toSF, fromSF].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') el === toSF ? toSFBtn.click() : fromSFBtn.click(); }));
+}
+
+// ─── Panel: Rounding / Significant Figures ───────────────────────
+
+function renderRounding() {
+  return `
+    <div class="info-box">
+      <div class="ib-title"><i class="fas fa-lightbulb"></i> Rounding Rules</div>
+      <ul>
+        <li><strong>Decimal places:</strong> Count digits after the decimal point. Look at the next digit — round up if ≥ 5.</li>
+        <li><strong>Significant figures:</strong> Start counting from the first non-zero digit. Leading zeros don't count.</li>
+      </ul>
+    </div>
+    <div class="interact-area">
+      <label>Enter a number</label>
+      <div class="input-row">
+        <input type="text" id="roundInput" placeholder="e.g. 3.4567, 0.0040293" />
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+        <div style="flex:1;min-width:200px">
+          <label>Round to decimal places</label>
+          <div class="input-row">
+            <select id="roundDP">
+              <option value="0">0 d.p.</option>
+              <option value="1">1 d.p.</option>
+              <option value="2" selected>2 d.p.</option>
+              <option value="3">3 d.p.</option>
+              <option value="4">4 d.p.</option>
+            </select>
+            <button class="btn btn-primary btn-small" id="roundDPBtn">Round</button>
+          </div>
+        </div>
+        <div style="flex:1;min-width:200px">
+          <label>Round to significant figures</label>
+          <div class="input-row">
+            <select id="roundSF">
+              <option value="1">1 s.f.</option>
+              <option value="2" selected>2 s.f.</option>
+              <option value="3">3 s.f.</option>
+              <option value="4">4 s.f.</option>
+              <option value="5">5 s.f.</option>
+            </select>
+            <button class="btn btn-secondary btn-small" id="roundSFBtn">Round</button>
+          </div>
+        </div>
+      </div>
+      <div class="result-box" id="roundResult"></div>
+    </div>
+  `;
+}
+
+function roundToSF(num, sf) {
+  if (num === 0) return '0';
+  const absNum = Math.abs(num);
+  const sign = num < 0 ? '-' : '';
+  const magnitude = Math.floor(Math.log10(absNum));
+  const scale = Math.pow(10, magnitude - sf + 1);
+  const shifted = Math.round(absNum / scale) * scale;
+  // Format without trailing zeros in unnecessary places
+  let result = parseFloat(shifted.toPrecision(sf + 1));
+  return sign + result.toString();
+}
+
+function attachRounding(page) {
+  const input = page.querySelector('#roundInput');
+  const dpSel = page.querySelector('#roundDP');
+  const sfSel = page.querySelector('#roundSF');
+  const dpBtn = page.querySelector('#roundDPBtn');
+  const sfBtn = page.querySelector('#roundSFBtn');
+  const result = page.querySelector('#roundResult');
+
+  function runDP() {
+    const val = parseFloat(input.value.trim());
+    if (isNaN(val)) { showToast('Enter a valid number.', 'error'); return; }
+    const dp = parseInt(dpSel.value);
+    const rounded = val.toFixed(dp);
+    result.innerHTML = `
+      <div class="rb-title">Rounded to ${dp} decimal place${dp!==1?'s':''}</div>
+      <div class="rb-value">${rounded}</div>
+      <div class="rb-detail"><strong style="color:var(--fg)">Original:</strong> ${val}</div>
+    `;
+    result.classList.add('show');
+    showToast(`Rounded to ${dp} d.p.!`, 'success');
+  }
+
+  function runSF() {
+    const val = parseFloat(input.value.trim());
+    if (isNaN(val)) { showToast('Enter a valid number.', 'error'); return; }
+    const sf = parseInt(sfSel.value);
+    const rounded = roundToSF(val, sf);
+    result.innerHTML = `
+      <div class="rb-title">Rounded to ${sf} significant figure${sf!==1?'s':''}</div>
+      <div class="rb-value">${rounded}</div>
+      <div class="rb-detail"><strong style="color:var(--fg)">Original:</strong> ${val}<br><strong style="color:var(--fg)">Counting:</strong> First non-zero digit starts the count.</div>
+    `;
+    result.classList.add('show');
+    showToast(`Rounded to ${sf} s.f.!`, 'success');
+  }
+
+  dpBtn.addEventListener('click', runDP);
+  sfBtn.addEventListener('click', runSF);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { runDP(); } });
+}
+
+// ─── Quiz System ─────────────────────────────────────────────────
+
+const quizData = [
+  {
+    q: 'Which of these is an irrational number?',
+    options: ['0.5', '√4', '√7', '−3'],
+    correct: 2,
+    hint: 'Irrational numbers cannot be expressed as a simple fraction. Their decimal expansions are non-terminating and non-repeating.',
+    explanation: '<strong>√7</strong> is irrational because 7 is not a perfect square. √4 = 2 (rational), 0.5 = 1/2 (rational), −3 = −3/1 (rational).'
+  },
+  {
+    q: 'Evaluate: <span class="math">3 + 4 × 2</span>',
+    options: ['14', '11', '10', '24'],
+    correct: 1,
+    hint: 'Remember BODMAS — multiplication before addition.',
+    explanation: 'By BODMAS: multiply first → 4 × 2 = 8, then add → 3 + 8 = <strong>11</strong>.'
+  },
+  {
+    q: 'Simplify: <span class="math">2³ × 2⁵</span>',
+    options: ['2⁸', '2¹⁵', '4⁸', '2¹⁰'],
+    correct: 0,
+    hint: 'When multiplying with the same base, add the powers.',
+    explanation: '2³ × 2⁵ = 2³⁺⁵ = <strong>2⁸</strong> = 256.'
+  },
+  {
+    q: 'Evaluate: <span class="math">5⁻²</span>',
+    options: ['25', '−25', '1/25', '−1/25'],
+    correct: 2,
+    hint: 'A negative power means "one over" the positive power.',
+    explanation: '5⁻² = 1 / 5² = 1/25 = <strong>0.04</strong>.'
+  },
+  {
+    q: 'Write <span class="math">0.00046</span> in standard form.',
+    options: ['4.6 × 10⁻⁴', '46 × 10⁻⁵', '4.6 × 10⁻³', '0.46 × 10⁻³'],
+    correct: 0,
+    hint: 'Move the decimal point so that 1 ≤ A < 10, then count how many places you moved.',
+    explanation: 'Move the decimal 4 places right: 0.00046 → 4.6. Since we moved right, the power is negative: <strong>4.6 × 10⁻⁴</strong>.'
+  },
+  {
+    q: 'Round <span class="math">0.004073</span> to 2 significant figures.',
+    options: ['0.0041', '0.0040', '0.00407', '0.41'],
+    correct: 0,
+    hint: 'Significant figures start from the first non-zero digit. Here, that is 4.',
+    explanation: 'First non-zero digit is 4. So 2 s.f. means 4 and 0. The next digit (7) rounds the 0 up to 1: <strong>0.0041</strong>.'
+  },
+  {
+    q: 'Simplify: <span class="math">(3²)³</span>',
+    options: ['3⁵', '3⁶', '9³', '3⁸'],
+    correct: 1,
+    hint: 'Power of a power — multiply the exponents.',
+    explanation: '(3²)³ = 3²ˣ³ = <strong>3⁶</strong> = 729.'
+  },
+  {
+    q: 'What is <span class="math">27<sup>1/3</sup></span>?',
+    options: ['9', '3', '√27', '1/3'],
+    correct: 1,
+    hint: 'A fractional power of 1/3 means the cube root.',
+    explanation: '27^(1/3) = ³√27 = <strong>3</strong>, because 3 × 3 × 3 = 27.'
+  },
+  {
+    q: 'Evaluate: <span class="math">(8 + 4) ÷ (2 × 3) − 1</span>',
+    options: ['1', '2', '3', '0'],
+    correct: 0,
+    hint: 'Solve each bracket first, then apply division before subtraction.',
+    explanation: 'Brackets: (8+4)=12, (2×3)=6. Then: 12 ÷ 6 − 1 = 2 − 1 = <strong>1</strong>.'
+  },
+  {
+    q: 'Express <span class="math">6.2 × 10⁵</span> as an ordinary number.',
+    options: ['620,000', '62,000', '6,200,000', '6,200'],
+    correct: 0,
+    hint: 'Move the decimal point 5 places to the right.',
+    explanation: '6.2 × 10⁵ = 6.2 × 100,000 = <strong>620,000</strong>.'
+  },
+  {
+    q: 'Simplify: <span class="math">12⁵ ÷ 12²</span>',
+    options: ['12³', '12⁷', '12²·⁵', '12¹⁰'],
+    correct: 0,
+    hint: 'When dividing with the same base, subtract the powers.',
+    explanation: '12⁵ ÷ 12² = 12⁵⁻² = <strong>12³</strong> = 1728.'
+  },
+  {
+    q: 'Which number is both a square number and a cube number?',
+    options: ['16', '27', '64', '36'],
+    correct: 2,
+    hint: 'A number that is both a perfect square and a perfect cube is a perfect sixth power (n⁶).',
+    explanation: '64 = 8² = 4³ = 2⁶. It is both the square of 8 and the cube of 4. <strong>64</strong> is the answer.'
+  },
+  {
+    q: 'A shirt costs $45. The price increases by 12%. What is the new price?',
+    options: ['$50.40', '$49.00', '$57.00', '$45.12'],
+    correct: 0,
+    hint: 'Find 12% of $45, then add it to the original price.',
+    explanation: '12% of 45 = 0.12 × 45 = $5.40. New price = 45 + 5.40 = <strong>$50.40</strong>.'
+  },
+  {
+    q: 'Round <span class="math">3.14159</span> to 3 decimal places.',
+    options: ['3.141', '3.142', '3.140', '3.15'],
+    correct: 1,
+    hint: 'Look at the 4th decimal digit to decide whether to round up the 3rd.',
+    explanation: '3.1415<strong>9</strong> — the 4th digit is 5, so round up: <strong>3.142</strong>.'
+  },
+  {
+    q: 'Evaluate: <span class="math">(½)⁻²</span>',
+    options: ['¼', '4', '−4', '2'],
+    correct: 1,
+    hint: 'Apply the negative power rule first, then evaluate the positive power.',
+    explanation: '(½)⁻² = 1 / (½)² = 1 / (¼) = <strong>4</strong>. Alternatively: (½)⁻² = (2/1)² = 4.'
+  },
+];
+
+let quizState = { current: 0, score: 0, answered: [], started: false };
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if (!quizState.started) {
+    container.innerHTML = `
+      <div style="text-align:center;padding:40px 0">
+        <div style="width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:2rem;color:#000"><i class="fas fa-bolt"></i></div>
+        <h3 style="font-size:1.4rem;font-weight:700;margin-bottom:12px">Ready to Test Your Knowledge?</h3>
+        <p style="color:var(--muted);max-width:460px;margin:0 auto 32px">15 exam-style questions on Numbers. You'll get instant feedback with explanations for each answer.</p>
+        <button class="btn btn-primary" id="startQuizBtn" style="font-size:1rem;padding:14px 36px"><i class="fas fa-play"></i> Start Quiz</button>
+      </div>
+    `;
+    document.getElementById('startQuizBtn').addEventListener('click', () => {
+      quizState = { current: 0, score: 0, answered: [], started: true };
+      renderQuiz();
+    });
+    return;
+  }
+
+  if (quizState.current >= quizData.length) {
+    // Show results
+    const pct = Math.round((quizState.score / quizData.length) * 100);
+    let msg = '', msgColor = '';
+    if (pct >= 90) { msg = 'Outstanding! You\'re exam-ready!'; msgColor = 'var(--green)'; }
+    else if (pct >= 70) { msg = 'Great work! Just a few gaps to polish.'; msgColor = 'var(--teal)'; }
+    else if (pct >= 50) { msg = 'Good effort — keep revising the weak areas.'; msgColor = 'var(--accent)'; }
+    else { msg = 'Don\'t worry — review the topics and try again!'; msgColor = 'var(--accent2)'; }
+
+    container.innerHTML = `
+      <div class="quiz-result show">
+        <div class="qr-score">${quizState.score}/${quizData.length}</div>
+        <div class="qr-label">Questions Correct</div>
+        <div class="qr-msg" style="color:${msgColor}">${msg}</div>
+        <div class="qr-breakdown">
+          <div class="qr-bd-item"><div class="qr-bd-num" style="color:var(--green)">${quizState.score}</div><div class="qr-bd-label">Correct</div></div>
+          <div class="qr-bd-item"><div class="qr-bd-num" style="color:var(--red)">${quizData.length - quizState.score}</div><div class="qr-bd-label">Incorrect</div></div>
+          <div class="qr-bd-item"><div class="qr-bd-num" style="color:var(--accent)">${pct}%</div><div class="qr-bd-label">Score</div></div>
+        </div>
+        <button class="btn btn-primary" id="retryQuizBtn" style="font-size:1rem;padding:14px 36px"><i class="fas fa-redo"></i> Retry Quiz</button>
+      </div>
+    `;
+    document.getElementById('retryQuizBtn').addEventListener('click', () => {
+      quizState = { current: 0, score: 0, answered: [], started: true };
+      renderQuiz();
+    });
+    return;
+  }
+
+  const q = quizData[quizState.current];
+  const answered = quizState.answered[quizState.current];
+
+  let optionsHTML = q.options.map((opt, i) => {
+    let cls = 'quiz-opt';
+    if (answered !== undefined) {
+      cls += ' disabled';
+      if (i === q.correct) cls += ' correct';
+      else if (i === answered && answered !== q.correct) cls += ' wrong';
+    }
+    return `<div class="${cls}" data-idx="${i}">${opt}</div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="quiz-progress">
+      <span class="qp-text">Question ${quizState.current + 1} of ${quizData.length}</span>
+      <div class="qp-bar"><div class="qp-fill" style="width:${((quizState.current) / quizData.length) * 100}%"></div></div>
+      <span class="quiz-score-display"><i class="fas fa-star" style="color:var(--accent);margin-right:4px"></i>${quizState.score}</span>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-q-num">Question ${quizState.current + 1}</div>
+      <div class="quiz-question">${q.q}</div>
+      <div class="quiz-hint"><i class="fas fa-lightbulb" style="color:var(--accent);margin-right:6px"></i>${q.hint}</div>
+      <div class="quiz-options">${optionsHTML}</div>
+      <div class="quiz-explanation ${answered !== undefined ? 'show' : ''}" id="quizExpl">
+        <i class="fas fa-check-circle" style="color:var(--teal);margin-right:6px"></i>${q.explanation}
+      </div>
+    </div>
+    ${answered !== undefined ? `
+      <div style="text-align:center;margin-top:8px">
+        <button class="btn btn-primary" id="nextQBtn">${quizState.current < quizData.length - 1 ? 'Next Question' : 'See Results'} <i class="fas fa-arrow-right"></i></button>
+      </div>
+    ` : ''}
+  `;
+
+  // Event: click option
+  container.querySelectorAll('.quiz-opt:not(.disabled)').forEach(el => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.dataset.idx);
+      quizState.answered[quizState.current] = idx;
+      if (idx === q.correct) {
+        quizState.score++;
+        showToast('Correct! Well done.', 'success');
+      } else {
+        showToast('Not quite — check the explanation below.', 'error');
+      }
+      renderQuiz();
+    });
+  });
+
+  // Event: next button
+  const nextBtn = document.getElementById('nextQBtn');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      quizState.current++;
+      renderQuiz();
+    });
+  }
+}
+
+renderQuiz();
+
+// ─── Scroll Reveal ───────────────────────────────────────────────
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('section').forEach(s => {
+  s.style.opacity = '0';
+  s.style.transform = 'translateY(30px)';
+  s.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  revealObserver.observe(s);
+});
+
+// Make hero visible immediately
+document.querySelector('.hero').style.opacity = '1';
+document.querySelector('.hero').style.transform = 'none';
+</script>
+</body>
+</html>
